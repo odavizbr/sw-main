@@ -53,6 +53,14 @@ Route::post('/carrinho/add/{impressora}', [CartController::class, 'add'])
 Route::post('/pedido/fast/{impressora}', [OrderController::class, 'fast'])
     ->name('orders.fast');
 
+    // Carrinho
+Route::middleware('auth')->group(function () {
+    Route::get('/carrinho', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/carrinho/add/{impressora}', [CartController::class, 'add'])->name('cart.add');
+    Route::delete('/carrinho/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+});
+
+
 
 
     // --- Rota de Dashboard ---

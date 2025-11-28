@@ -91,6 +91,16 @@
                     </div>
                 </div>
 
+                <div class="mb-3">
+                    <label for="price" class="form-label">Preço (R$)</label>
+                    <input type="text" name="price" id="price" class="form-control"
+                        value="{{ old('price') }}" placeholder="0,00" required>
+                    @error('price')
+                        <div class="text-danger small">{{ $message }}</div>
+                    @enderror
+                </div>
+
+
                 {{-- FOTO --}}
                 <div class="mb-4">
                     <label class="form-label fw-semibold">Foto</label>

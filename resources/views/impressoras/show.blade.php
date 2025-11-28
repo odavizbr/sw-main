@@ -33,12 +33,13 @@
                 {{ $impressora->marca }} - {{ $impressora->modelo ?? 'Modelo não informado' }}
             </h1>
 
-            {{-- VALOR --}}
-            @if($impressora->valor)
-            <h2 class="display-5 text-success fw-bold text-center mb-4">
-                R$ {{ number_format($impressora->valor, 2, ',', '.') }}
-            </h2>
-            @endif
+     {{-- VALOR --}}
+@if($impressora->price)
+<h2 class="display-5 text-success fw-bold text-center mb-4">
+    R$ {{ number_format($impressora->price, 2, ',', '.') }}
+</h2>
+@endif
+
 
             {{-- DADOS EM LISTA --}}
             <ul class="list-group bg-dark border-0 mb-4">
@@ -75,25 +76,6 @@
 
             {{-- BOTÕES DE AÇÃO --}}
             <div class="row g-3 mt-4">
-
-                {{-- BOTÃO FAVORITAR --}}
-                <div class="col-md-4">
-                    <form action="{{ route('favorites.toggle', $impressora->id) }}" method="POST">
-                        @csrf
-                        <button class="btn btn-warning w-100 py-2 rounded-3">
-
-                            @auth
-                                @if(in_array($impressora->id, $userFavorites))
-                                    <i class="bi bi-star-fill me-1"></i> Remover dos Favoritos
-                                @else
-                                    <i class="bi bi-star me-1"></i> Favoritar
-                                @endif
-                            @else
-                                <i class="bi bi-star me-1"></i> Favoritar
-                            @endauth
-                        </button>
-                    </form>
-                </div>
 
                 {{-- ADICIONAR AO CARRINHO --}}
                 <div class="col-md-4">

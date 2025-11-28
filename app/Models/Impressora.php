@@ -9,12 +9,12 @@ class Impressora extends Model
     protected $table = 'impressoras';
 
     protected $fillable = [
-        'marca',
-        'tipo',
-        'multi',
-        'datacad',
-        'foto'
-    ];
+    'marca',
+    'tipo',
+    'multi',
+    'foto',
+    'price', // ADICIONE
+];
 
     public $timestamps = true;
 }

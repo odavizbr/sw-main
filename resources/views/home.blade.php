@@ -3,174 +3,158 @@
 @section('content')
 
 <style>
-    /* --- Hero Section Dark Modern --- */
+    /* === GLOBAL DARK AZULADO (padrão usado nas páginas) === */
+    html, body {
+        background-color: #0f172a !important; /* fundo profundo azulado */
+        color: #e6eef8 !important;
+    }
+
+    /* Força containers, rows e cols a seguirem o tema */
+    .container,
+    .row,
+    .col,
+    .card,
+    .card-body,
+    .bg-white,
+    .bg-light,
+    .section,
+    header,
+    main {
+        background-color: transparent !important;
+        color: #e6eef8 !important;
+    }
+
+    /* Cartão/hero principal */
     .hero-section {
-        background: linear-gradient(120deg, #1f1f1f 0%, #2c2c2c 100%);
-        color: #f0f0f0;
-        padding: 8rem 0;
+        background: linear-gradient(180deg, #0f1b33 0%, #07111f 100%) !important;
+        color: #e6eef8 !important;
+        padding: 6rem 1.25rem;
         border-radius: 1rem;
-        margin-bottom: 4rem;
+        margin-bottom: 2.5rem;
         position: relative;
         overflow: hidden;
+        box-shadow: 0 10px 30px rgba(2,6,23,0.7);
     }
-    .hero-section h1 {
+
+    /* Títulos */
+    .hero-section h1, .hero-section .display-4 {
+        color: #cfe8ff !important;
         font-weight: 800;
         font-size: 3rem;
-        text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        line-height: 1.05;
+        text-shadow: 0 6px 20px rgba(13,110,253,0.12), 0 2px 8px rgba(0,0,0,0.6);
     }
-    .hero-section p {
-        font-size: 1.3rem;
-        color: #d0d0d0;
-        margin-bottom: 2rem;
+
+    .hero-section p.lead {
+        color: #c9d8ea !important;
+        font-size: 1.15rem;
+        margin-bottom: 1.5rem;
     }
+
+    /* Botão principal azul/violeta alinhado ao padrão */
     .hero-section .btn-primary {
-        background: linear-gradient(90deg, #0d6efd, #6610f2);
-        border: none;
-        font-weight: bold;
-        padding: 0.8rem 2rem;
-        box-shadow: 0 0.5rem 1rem rgba(13,110,253,0.5);
+        background: linear-gradient(90deg, #0d6efd 0%, #4f46e5 100%) !important;
+        border: none !important;
+        color: #fff !important;
+        font-weight: 700;
+        padding: 0.9rem 1.8rem !important;
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 30px rgba(13,110,253,0.18);
+        transition: transform .15s ease, box-shadow .15s ease;
     }
     .hero-section .btn-primary:hover {
-        background: linear-gradient(90deg, #6610f2, #0d6efd);
+        transform: translateY(-3px);
+        box-shadow: 0 18px 40px rgba(79,70,229,0.18);
     }
 
+    /* Imagem hero */
     .hero-img {
-        border-radius: 1rem;
-        box-shadow: 0 0 2rem rgba(0,0,0,0.7);
-    }
-
-    /* --- Cards Impressoras --- */
-    .card-hover {
-        background-color: #1c1c1c;
-        border: none;
-        border-radius: 1rem;
-        color: #f0f0f0;
-        overflow: hidden;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        position: relative;
-    }
-    .card-hover:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 0 2rem rgba(13,110,253,0.5);
-    }
-    .card-img-top.fixed-img {
-        height: 220px;
-        object-fit: contain;
         width: 100%;
-        background-color: #2a2a2a;
-        padding: 1rem;
-    }
-    .card-title-link {
-        color: #fff;
-        font-weight: 700;
-        font-size: 1.25rem;
-        text-decoration: none;
-        text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
-    }
-    .card-title-link:hover {
-        color: #0d6efd;
-    }
-    .card-text {
-        color: #b0b0b0;
-        font-size: 0.95rem;
-    }
-    .impressora-price {
-        color: #28a745;
-        font-weight: bold;
-        font-size: 1.15rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+        box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+        object-fit: cover;
     }
 
-    /* --- Section Background --- */
-    .section-dark {
-        background-color: #121212;
-        padding: 5rem 0;
-        border-radius: 1rem;
-    }
-
-    /* --- Neon Accent on Titles --- */
+    /* Neon/título secundário */
     .neon-title {
-        color: #0d6efd;
+        color: #9ecbff !important;
         text-shadow:
-            0 0 5px #0d6efd,
-            0 0 10px #0d6efd,
-            0 0 20px #6610f2,
-            0 0 30px #6610f2;
+            0 0 6px rgba(13,110,253,0.85),
+            0 0 14px rgba(79,70,229,0.45);
     }
 
-    /* Responsividade Hero */
-    @media (max-width: 768px) {
+    /* Remove faixas cinza indesejadas herdadas do bootstrap */
+    section,
+    .container-fluid,
+    .bg-light,
+    .bg-body,
+    .bg-body-tertiary,
+    .bg-secondary,
+    .row {
+        background: transparent !important;
+    }
+
+    /* Responsividade: ajuste fontes e paddings */
+    @media (max-width: 991px) {
+        .hero-section {
+            padding: 3.5rem 1rem;
+        }
         .hero-section h1 {
             font-size: 2.2rem;
         }
-        .hero-section p {
+        .hero-section p.lead {
             font-size: 1rem;
         }
     }
+
+    /* Acessibilidade: links e ícones */
+    a, .btn, .lead, .display-4 {
+        color: inherit !important;
+    }
+
+    /* Garantia: sobrescrever classes brancas do bootstrap cards */
+    .card, .card-body, .bg-white {
+        background-color: transparent !important;
+        color: #e6eef8 !important;
+    }
 </style>
 
-{{-- Hero Section --}}
-<div class="hero-section text-center container col-xxl-8 px-4 py-5">
-    <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
-        <div class="col-10 col-sm-8 col-lg-6">
-            <img src="https://executiva.net/wp-content/uploads/2018/01/Executiva-Impressora-Multifuncional.jpg" 
-                 class="d-block mx-lg-auto img-fluid hero-img" 
-                 alt="Impressoras modernas" 
-                 width="700" height="500" loading="lazy">
-        </div>
-        <div class="col-lg-6 text-start">
-            <h1 class="display-4 fw-bold neon-title">Encontre a Impressora Ideal</h1>
-            <p class="lead">Tecnologia de ponta para escritório, casa ou produção profissional.</p>
-            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                <a href="{{ Auth::check() ? route('impressoras.index') : route('login') }}" class="btn btn-primary btn-lg px-4 fw-bold">
-                    Ver Todas as Impressoras
-                </a>
+{{-- Hero Section: espaçamento ampliado --}}
+<div class="container py-5">
+    <div class="hero-section mx-auto col-xxl-10 px-5 py-5" style="padding-top: 7rem !important; padding-bottom: 7rem !important;">
+        <div class="row align-items-center g-5" style="row-gap: 4rem !important;">
+            
+            <div class="col-12 col-lg-6 order-2 order-lg-1" style="padding-top: 2rem !important; padding-bottom: 2rem !important;">
+                <h1 class="display-4 fw-bold neon-title mb-4" style="margin-bottom: 2.5rem !important;">
+                    Encontre a Impressora Ideal
+                </h1>
+
+                <p class="lead mb-5" style="font-size: 1.3rem; margin-bottom: 3rem !important;">
+                    Tecnologia de ponta para escritório, casa ou produção profissional.
+                </p>
+
+                <div class="d-flex gap-4" style="margin-top: 1.5rem !important;">
+                    <a href="{{ Auth::check() ? route('impressoras.index') : route('login') }}"
+                       class="btn btn-primary btn-lg px-5 py-3 fw-bold">
+                        Ver Todas as Impressoras
+                    </a>
+                </div>
             </div>
+
+            <div class="col-12 col-lg-6 order-1 order-lg-2 text-center" style="padding-top: 2rem !important; padding-bottom: 2rem !important;">
+                <img src="https://executiva.net/wp-content/uploads/2018/01/Executiva-Impressora-Multifuncional.jpg"
+                     alt="Impressoras modernas"
+                     class="hero-img mx-auto"
+                     width="750"
+                     height="550"
+                     loading="lazy"
+                     style="margin-top: 1rem !important; margin-bottom: 1rem !important;">
+            </div>
+
         </div>
     </div>
 </div>
 
-{{-- Impressoras em Destaque --}}
-<div class="section-dark">
-    <div class="container py-4" style="max-width: 1200px;">
-        <h2 class="text-center fw-bold mb-5 neon-title">Nossas Impressoras</h2>
-
-        @if(isset($impressoras) && $impressoras->count() > 0)
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                @foreach($impressoras as $impressora)
-                    <div class="col">
-                        <div class="card-hover h-100 shadow-sm">
-                            <a href="{{ route('impressoras.show', $impressora->id) }}">
-                                @if($impressora->image)
-                                    <img src="{{ asset('storage/' . $impressora->image) }}" class="card-img-top fixed-img" alt="{{ $impressora->name }}">
-                                @else
-                                    <img src="https://via.placeholder.com/300x220?text=Sem+Imagem" class="card-img-top fixed-img" alt="Sem imagem">
-                                @endif
-                            </a>
-                            <div class="card-body d-flex flex-column">
-                                <h5 class="card-title">
-                                    <a href="{{ route('impressoras.show', $impressora->id) }}" class="card-title-link">
-                                        {{ $impressora->name }}
-                                    </a>
-                                </h5>
-                                <p class="card-text small text-truncate-lines">
-                                    {{ $impressora->description }}
-                                </p>
-                                <div class="mt-auto">
-                                    <span class="impressora-price">
-                                        R$ {{ number_format($impressora->price, 2, ',', '.') }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <div class="col-12">
-                <p class="text-center text-muted">Nenhuma impressora em destaque no momento.</p>
-            </div>
-        @endif
-    </div>
-</div>
 
 @endsection
