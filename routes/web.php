@@ -41,10 +41,26 @@ Route::middleware('auth')->group(function () {
     Route::get('/favoritos', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/favorites/toggle/{product}', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
 
+   // Favoritar
+Route::post('/favoritos/{impressora}', [FavoriteController::class, 'toggle'])
+    ->name('favorites.toggle');
+
+// Carrinho
+Route::post('/carrinho/add/{impressora}', [CartController::class, 'add'])
+    ->name('cart.add');
+
+// Compra rápida
+Route::post('/pedido/fast/{impressora}', [OrderController::class, 'fast'])
+    ->name('orders.fast');
+
+
+
     // --- Rota de Dashboard ---
     Route::get('/dashboard', function () {
             return view('dashboard');
     })->name('dashboard');
+
+    
 
     // ============================================================
     // ÁREA ADMINISTRATIVA (Requer middleware 'admin')

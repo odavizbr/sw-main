@@ -2,39 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
+use App\Models\Impressora;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
     /**
-     * Exibe a página com os produtos favoritos do usuário.
+     * Exibe as impressoras favoritas do usuário.
      */
-    public function index()
-    {
-        // Pega os produtos favoritos do usuário logado
-        $products = Auth::user()->favorites()->latest()->paginate(9);
+public function index()
+{
+    $impressoras = Auth::user()
+        ->impressorasFavoritas()
+        ->paginate(9);
 
-        // Carrega os favoritos do usuário para o estado do botão
-        // (Nesta página, todos estarão favoritados)
-        $userFavorites = $products->keyBy('id');
+    return view('favorites.index', compact('impressoras'));
+}
 
-        // Retorna a view, passando os produtos
-        return view('favorites.index', compact('products', 'userFavorites'));
-    }
+public function toggle(Impressora $impressora)
+{
+    Auth::user()
+        ->impressorasFavoritas()
+        ->toggle($impressora->id);
 
-    /**
-     * Adiciona ou remove um produto dos favoritos do usuário.
-     */
-    public function toggle(Product $product)
-    {
-        $user = Auth::user();
+    return back()->with('success', 'Lista de favoritos atualizada!');
+}
 
-        // O método toggle faz o trabalho de "attach" (anexar) ou "detach" (desanexar)
-        $user->favorites()->toggle($product->id);
-
-        // Redireciona de volta para a página anterior
-        return back()->with('success', 'Lista de favoritos atualizada!');
-    }
 }

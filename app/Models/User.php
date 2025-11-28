@@ -57,8 +57,17 @@ class User extends Authenticatable
     /**
      * Retorna os produtos favoritos do usuário.
      */
-    public function favorites(): BelongsToMany
+    public function impressorasFavoritas()
     {
-        return $this->belongsToMany(Product::class, 'product_user');
+        return $this->belongsToMany(\App\Models\Impressora::class, 'favorites')
+                    ->withTimestamps();
     }
+
+    public function favorites()
+{
+    return $this->belongsToMany(Impressora::class, 'favorites')
+                ->withTimestamps();
+}
+
+
 }

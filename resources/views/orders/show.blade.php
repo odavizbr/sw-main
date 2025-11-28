@@ -13,47 +13,56 @@
     <div class="card shadow-sm border-0">
         <div class="card-header bg-light d-flex justify-content-between align-items-center">
             <span>Status: 
-                 @php
-                    $statusClass = 'bg-secondary'; // Padrão
-                    if (strtolower($order->status) == 'pago' || strtolower($order->status) == 'concluído' || strtolower($order->status) == 'entregue') {
+                @php
+                    $statusClass = 'bg-secondary';
+                    if (in_array(strtolower($order->status), ['pago', 'concluído', 'entregue'])) {
                         $statusClass = 'bg-success';
-                    } elseif (strtolower($order->status) == 'pendente' || strtolower($order->status) == 'processando') {
+                    } elseif (in_array(strtolower($order->status), ['pendente', 'processando'])) {
                         $statusClass = 'bg-warning text-dark';
-                    } elseif (strtolower($order->status) == 'cancelado') {
+                    } elseif (strtolower($order->status) === 'cancelado') {
                         $statusClass = 'bg-danger';
                     }
                 @endphp
                 <span class="badge rounded-pill {{ $statusClass }}">{{ ucfirst($order->status) }}</span>
             </span>
-            <span class="fw-bold">Total: R$ {{ number_format($order->total, 2, ',', '.') }}</span>
+
+            <span class="fw-bold">
+                Total: R$ {{ number_format($order->total, 2, ',', '.') }}
+            </span>
         </div>
         
         <div class="card-body">
-            <h5 class="card-title mb-3">Itens Comprados</h5>
+            <h5 class="card-title mb-3">Impressoras Compradas</h5>
 
             {{-- Lista de Itens --}}
             <ul class="list-group list-group-flush">
                 @foreach ($order->items as $item)
                     <li class="list-group-item d-flex justify-content-between align-items-center px-0">
                         <div class="d-flex align-items-center">
-                             {{-- Imagem do Produto --}}
-                             @php
-                                $imageUrl = $item->product && $item->product->image 
-                                            ? asset('storage/' . $item->product->image) 
+
+                            {{-- Imagem da Impressora --}}
+                            @php
+                                $imageUrl = $item->impressora && $item->impressora->foto
+                                            ? asset('storage/' . $item->impressora->foto)
                                             : 'https://via.placeholder.com/50?text=Img';
                             @endphp
-                             <img src="{{ $imageUrl }}" alt="{{ $item->product->name ?? 'Produto' }}" class="img-thumbnail me-3" style="width: 50px; height: 50px; object-fit: contain;">
-                            
+
+                            <img src="{{ $imageUrl }}" 
+                                alt="{{ $item->impressora->nome ?? 'Impressora' }}" 
+                                class="img-thumbnail me-3" 
+                                style="width: 50px; height: 50px; object-fit: contain;">
+
                             {{-- Nome e Quantidade --}}
                             <div>
-                                <span class="fw-medium">{{ $item->product->name ?? 'Produto Indisponível' }}</span> <br>
+                                <span class="fw-medium">{{ $item->impressora->nome ?? 'Impressora Indisponível' }}</span> <br>
                                 <small class="text-muted">Quantidade: {{ $item->quantity }}</small>
                             </div>
                         </div>
+
                         {{-- Preço Total do Item --}}
                         <span class="text-end">
                             R$ {{ number_format($item->price * $item->quantity, 2, ',', '.') }} <br>
-                             <small class="text-muted">(R$ {{ number_format($item->price, 2, ',', '.') }} cada)</small>
+                            <small class="text-muted">(R$ {{ number_format($item->price, 2, ',', '.') }} cada)</small>
                         </span>
                     </li>
                 @endforeach
@@ -61,7 +70,7 @@
         </div>
 
         <div class="card-footer bg-white text-end">
-             {{-- Botão para voltar para a lista de pedidos --}}
+            {{-- Botão para voltar para a lista de pedidos --}}
             <a href="{{ route('orders.index') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left me-1"></i> Voltar para Meus Pedidos
             </a>

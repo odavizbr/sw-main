@@ -2,107 +2,162 @@
 
 @section('content')
 
-{{-- 
-  *** ADICIONADO: CSS dos Cards ***
-  Copiado de 'products/index.blade.php' para manter o estilo.
---}}
 <style>
-    .card-img-top.fixed-img {
-        height: 220px;
-        object-fit: cover;
-        width: 100%;
+    /* --- Hero Section Dark Modern --- */
+    .hero-section {
+        background: linear-gradient(120deg, #1f1f1f 0%, #2c2c2c 100%);
+        color: #f0f0f0;
+        padding: 8rem 0;
+        border-radius: 1rem;
+        margin-bottom: 4rem;
+        position: relative;
+        overflow: hidden;
     }
+    .hero-section h1 {
+        font-weight: 800;
+        font-size: 3rem;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .hero-section p {
+        font-size: 1.3rem;
+        color: #d0d0d0;
+        margin-bottom: 2rem;
+    }
+    .hero-section .btn-primary {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        border: none;
+        font-weight: bold;
+        padding: 0.8rem 2rem;
+        box-shadow: 0 0.5rem 1rem rgba(13,110,253,0.5);
+    }
+    .hero-section .btn-primary:hover {
+        background: linear-gradient(90deg, #6610f2, #0d6efd);
+    }
+
+    .hero-img {
+        border-radius: 1rem;
+        box-shadow: 0 0 2rem rgba(0,0,0,0.7);
+    }
+
+    /* --- Cards Impressoras --- */
     .card-hover {
-        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        background-color: #1c1c1c;
+        border: none;
+        border-radius: 1rem;
+        color: #f0f0f0;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
     }
     .card-hover:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        transform: translateY(-8px);
+        box-shadow: 0 0 2rem rgba(13,110,253,0.5);
     }
-    .text-truncate-lines {
-        display: -webkit-box;
-        -webkit-line-clamp: 2; /* Número de linhas */
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        min-height: 40px; 
+    .card-img-top.fixed-img {
+        height: 220px;
+        object-fit: contain;
+        width: 100%;
+        background-color: #2a2a2a;
+        padding: 1rem;
     }
     .card-title-link {
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.25rem;
         text-decoration: none;
-        color: inherit;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
     }
     .card-title-link:hover {
-        color: var(--bs-primary);
+        color: #0d6efd;
+    }
+    .card-text {
+        color: #b0b0b0;
+        font-size: 0.95rem;
+    }
+    .impressora-price {
+        color: #28a745;
+        font-weight: bold;
+        font-size: 1.15rem;
+    }
+
+    /* --- Section Background --- */
+    .section-dark {
+        background-color: #121212;
+        padding: 5rem 0;
+        border-radius: 1rem;
+    }
+
+    /* --- Neon Accent on Titles --- */
+    .neon-title {
+        color: #0d6efd;
+        text-shadow:
+            0 0 5px #0d6efd,
+            0 0 10px #0d6efd,
+            0 0 20px #6610f2,
+            0 0 30px #6610f2;
+    }
+
+    /* Responsividade Hero */
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2.2rem;
+        }
+        .hero-section p {
+            font-size: 1rem;
+        }
     }
 </style>
 
-{{-- 
-  Seção "Hero" principal (Seu código original)
---}}
-<div class="container col-xxl-8 px-4 py-5">
+{{-- Hero Section --}}
+<div class="hero-section text-center container col-xxl-8 px-4 py-5">
     <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
-        
-        {{-- Coluna da Imagem --}}
         <div class="col-10 col-sm-8 col-lg-6">
-            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1470&q=80" 
-                 class="d-block mx-lg-auto img-fluid rounded-3 shadow-lg" 
-                 alt="Rack com roupas estilosas penduradas" 
+            <img src="https://executiva.net/wp-content/uploads/2018/01/Executiva-Impressora-Multifuncional.jpg" 
+                 class="d-block mx-lg-auto img-fluid hero-img" 
+                 alt="Impressoras modernas" 
                  width="700" height="500" loading="lazy">
         </div>
-        
-        {{-- Coluna do Texto e Botão --}}
-        <div class="col-lg-6">
-            <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-4">Seu Novo Estilo Começa Aqui</h1>
-            
+        <div class="col-lg-6 text-start">
+            <h1 class="display-4 fw-bold neon-title">Encontre a Impressora Ideal</h1>
+            <p class="lead">Tecnologia de ponta para escritório, casa ou produção profissional.</p>
             <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                <a href="{{ Auth::check() ? route('products.index') : route('login') }}" class="btn btn-primary btn-lg px-4 me-md-2 fw-bold">
-                    Ver Coleção Completa
+                <a href="{{ Auth::check() ? route('impressoras.index') : route('login') }}" class="btn btn-primary btn-lg px-4 fw-bold">
+                    Ver Todas as Impressoras
                 </a>
             </div>
         </div>
     </div>
 </div>
 
-
-<div class="bg-light py-5">
+{{-- Impressoras em Destaque --}}
+<div class="section-dark">
     <div class="container py-4" style="max-width: 1200px;">
-        <h2 class="text-center fw-bold mb-4">Nossos Destaques</h2>
-        
-        {{-- Verifica se a variável $products existe e não está vazia --}}
-        @if(isset($products) && $products->count() > 0)
-            
-            
+        <h2 class="text-center fw-bold mb-5 neon-title">Nossas Impressoras</h2>
+
+        @if(isset($impressoras) && $impressoras->count() > 0)
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                
-                {{-- Loop para cada produto --}}
-                @foreach($products as $product)
+                @foreach($impressoras as $impressora)
                     <div class="col">
-                       
-                        <div class="card h-100 border-0 shadow-sm card-hover">
-                            
-                           
-                            <a href="{{ route('products.show', $product->id) }}">
-                                @if($product->image)
-                                    <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top fixed-img" alt="{{ $product->name }}">
+                        <div class="card-hover h-100 shadow-sm">
+                            <a href="{{ route('impressoras.show', $impressora->id) }}">
+                                @if($impressora->image)
+                                    <img src="{{ asset('storage/' . $impressora->image) }}" class="card-img-top fixed-img" alt="{{ $impressora->name }}">
                                 @else
-                                    <img src="https://via.placeholder.com/300x200?text=Sem+Imagem" class="card-img-top fixed-img" alt="Sem imagem">
+                                    <img src="https://via.placeholder.com/300x220?text=Sem+Imagem" class="card-img-top fixed-img" alt="Sem imagem">
                                 @endif
                             </a>
-
                             <div class="card-body d-flex flex-column">
                                 <h5 class="card-title">
-                                    <a href="{{ route('products.show', $product->id) }}" class="card-title-link">
-                                        {{ $product->name }}
+                                    <a href="{{ route('impressoras.show', $impressora->id) }}" class="card-title-link">
+                                        {{ $impressora->name }}
                                     </a>
                                 </h5>
-                                
-                                <p class="card-text text-muted small text-truncate-lines">
-                                    {{ $product->description }}
+                                <p class="card-text small text-truncate-lines">
+                                    {{ $impressora->description }}
                                 </p>
-
                                 <div class="mt-auto">
-                                    <span class="h5 mb-0 fw-bold text-success">
-                                        R$ {{ number_format($product->price, 2, ',', '.') }}
+                                    <span class="impressora-price">
+                                        R$ {{ number_format($impressora->price, 2, ',', '.') }}
                                     </span>
                                 </div>
                             </div>
@@ -112,9 +167,10 @@
             </div>
         @else
             <div class="col-12">
-                <p class="text-center text-muted">Nenhum produto em destaque no momento.</p>
+                <p class="text-center text-muted">Nenhuma impressora em destaque no momento.</p>
             </div>
         @endif
     </div>
 </div>
+
 @endsection
