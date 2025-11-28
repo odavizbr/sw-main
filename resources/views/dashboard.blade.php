@@ -38,7 +38,7 @@
                             </div>
                         </div>
                         <div class="mt-4">
-                            <a href="{{ route('products.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">
+                            <a href="{{ route('impressoras.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">
                                 Ir para o Catálogo &rarr;
                             </a>
                         </div>
